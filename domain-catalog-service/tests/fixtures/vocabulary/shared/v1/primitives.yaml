@@ -1,0 +1,24 @@
+# Types reused across every domain. Owned by Architecture.
+- concept: event_id
+  domain: shared
+  tech_owner: architecture@tradestation.com
+  status: active
+  since: "2026-Q3"
+  description: |
+    Unique identifier for a single emitted event. Stable for the lifetime of
+    the event; never reused, never reissued on redelivery.
+  type: string
+  format: uuid
+  examples: ["7c9e6679-7425-40de-944b-e07fc1f90ae7"]
+
+- concept: event_timestamp
+  domain: shared
+  tech_owner: architecture@tradestation.com
+  status: active
+  since: "2026-Q3"
+  description: |
+    The instant the business event occurred, not the instant it was published.
+    Always UTC, always RFC 3339.
+  type: string
+  format: date-time
+  examples: ["2026-09-18T14:32:05.114Z"]

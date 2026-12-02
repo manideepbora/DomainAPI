@@ -1,0 +1,8 @@
+created: '2026-09-18'
+vocabulary_version: 2026.Q2.4
+note: 'Fields that were already non-canonical at onboarding. These are grandfathered in `ratchet` mode
+  so existing debt cannot fail a build. Delete a line once the field is migrated -- the ratchet tightens
+  by one notch, permanently. When this file is empty, switch to mode: strict.'
+grandfathered:
+  pnl.openapi.yaml::DailyPnl::ts_profit_loss: Field 'ts_profit_loss' declares no x-concept
+  pnl.openapi.yaml::DailyPnl::ts_realized_gain_loss: Field 'ts_realized_gain_loss' declares no x-concept

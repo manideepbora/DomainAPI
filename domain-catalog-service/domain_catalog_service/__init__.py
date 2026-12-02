@@ -1,0 +1,1 @@
+"""Domain catalog proposal pilot."""

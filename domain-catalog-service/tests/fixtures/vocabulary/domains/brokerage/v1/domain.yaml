@@ -1,0 +1,9 @@
+domain: brokerage
+name: Brokerage
+business_owner: brokerage-product-owners
+purpose: Brokerage products and services.
+owns:
+  - Brokerage capabilities
+does_not_own:
+  - Customer identity
+interactions: []

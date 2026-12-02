@@ -1,0 +1,27 @@
+account_type_values:
+  field: account_type
+  values:
+    - canonical: cash
+      description: Settled funds only; no margin borrowing.
+      deprecated_aliases:
+        - source: OXC
+          field: acct_type
+          value: "C"
+          type: string
+          sunset: "2027-Q1"
+    - canonical: margin
+      description: Margin borrowing permitted per Reg T.
+      deprecated_aliases:
+        - source: OXC
+          field: acct_type
+          value: "M"
+          type: string
+          sunset: "2027-Q1"
+    - canonical: futures
+      description: Futures and futures options account.
+      deprecated_aliases:
+        - source: OXC
+          field: acct_type
+          value: "F"
+          type: string
+          sunset: "2027-Q1"

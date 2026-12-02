@@ -1,0 +1,51 @@
+openapi: 3.1.0
+info:
+  title: Data Lake P&L Ingest
+  version: 1.4.0
+  x-domain: pnl
+  x-owner: data-lake-team@tradestation.com
+  x-vocabulary-version: "2026.Q2.4"
+
+paths:
+  /pnl/daily:
+    get:
+      operationId: getDailyPnl
+      summary: Daily account P&L
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DailyPnl'
+
+components:
+  schemas:
+    DailyPnl:
+      type: object
+      required: [account_id, profit_loss]
+      properties:
+        account_id:
+          type: string
+          format: uuid
+          x-concept: accounts/v1/account_id
+
+        profit_loss:
+          type: number
+          x-concept: pnl/v1/profit_loss
+
+        # Pre-existing drift, grandfathered. The real thing: two different
+        # field names for one business concept, straight off the
+        # "OXS fields MVP for event streaming" page.
+        ts_profit_loss:
+          type: number
+
+        ts_realized_gain_loss:
+          type: number
+
+        # A provisional local concept is recognized but only warns in the
+        # current validator. No proposal or PR is opened automatically, and
+        # expiry is not enforced; formalize it through a reviewed change.
+        settlement_currency:
+          type: string
+          x-concept: local/pnl/settlement_currency

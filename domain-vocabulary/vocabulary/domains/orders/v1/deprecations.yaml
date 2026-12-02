@@ -1,0 +1,14 @@
+# Concepts on their way out. A concept here still resolves, but the gate
+# refuses it in any NEW spec and warns on existing ones.
+#
+# ACTIVE -> DEPRECATED -> SUNSET
+#   deprecated: still in registry, new specs cannot reference it
+#   sunset:     removed; specs referencing it fail validation
+
+- concept: order_state
+  domain: orders
+  status: deprecated
+  deprecated_since: "2026-Q3"
+  sunset: "2027-Q3"
+  replacement: orders/v1/order_status
+  reason: "Renamed for consistency with industry terminology and FIX."

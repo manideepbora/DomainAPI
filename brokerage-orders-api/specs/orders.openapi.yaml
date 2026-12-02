@@ -1,0 +1,54 @@
+openapi: 3.1.0
+info:
+  title: Brokerage Orders API
+  version: 2.0.0
+  x-domain: orders
+  x-owner: brokerage-platform-team@tradestation.com
+  x-vocabulary-version: "2026.Q3.1"
+
+paths:
+  /orders:
+    post:
+      operationId: placeOrder
+      summary: Place a new order
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Order'
+      responses:
+        '201':
+          description: Order accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+
+components:
+  schemas:
+    Order:
+      type: object
+      required: [order_id, account_id, order_status, trade_quantity, instrument_symbol]
+      properties:
+        order_id:
+          type: string
+          format: uuid
+          x-concept: orders/v1/order_id
+        account_id:
+          type: string
+          format: uuid
+          x-concept: accounts/v1/account_id
+        order_status:
+          type: string
+          enum: [open, filled, canceled, pending]
+          x-concept: orders/v1/order_status
+        order_side:
+          type: string
+          enum: [buy, sell]
+          x-concept: orders/v1/order_side
+        trade_quantity:
+          type: number
+          x-concept: orders/v1/trade_quantity
+        instrument_symbol:
+          type: string
+          x-concept: orders/v1/instrument_symbol

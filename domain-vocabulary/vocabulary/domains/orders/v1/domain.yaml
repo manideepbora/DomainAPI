@@ -1,0 +1,18 @@
+domain: orders
+name: Orders
+parent_domain: brokerage
+business_owner: orders-product-owners
+purpose: Accept and track brokerage orders through their lifecycle.
+owns:
+  - Order identity and lifecycle status
+  - Order placement intent
+does_not_own:
+  - Account identity and eligibility
+  - Instrument reference data
+interactions:
+  - name: Place an order
+    intent: Submit a new order and receive its accepted representation.
+    protocol: OpenAPI
+    operation: POST /orders
+    contract: services/brokerage-orders-api/specs/orders.openapi.yaml
+    status: sample

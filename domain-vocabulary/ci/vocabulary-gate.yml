@@ -1,0 +1,66 @@
+# Illustrative GitLab CI/CD component; not validated on a live runner.
+#
+# The pinned registry is currently a local demo file, not fetched by this job.
+# Do not require this template as a production merge gate until artifact
+# distribution, parser coverage, and branch protection are tested end to end.
+#
+# Usage in a service repo:
+#
+#   include:
+#     - component: gitlab.tradestation.io/platform/vocabulary-gate/validate@1.0.0
+#       inputs:
+#         vocabulary-version: "2026.Q3.1"
+#         specs-path: "specs/"
+#         mode: report          # report | ratchet | strict
+
+spec:
+  inputs:
+    vocabulary-version:
+      description: >-
+        Pinned vocabulary version. The validator expects this artifact locally;
+        production package-registry retrieval is not implemented here.
+    specs-path:
+      default: "specs/"
+      description: Directory containing OpenAPI, AsyncAPI and Proto specs.
+    mode:
+      default: "report"
+      options: ["report", "ratchet", "strict"]
+      description: >-
+        report  - annotate only, never fail (week 1)
+        ratchet - baselined field keys pass; new keys must be canonical
+        strict  - all parsed fields are checked; baseline is ignored
+    validator-image:
+      default: "registry.tradestation.io/platform/vocab:1.0.0"
+    stage:
+      default: "validate"
+---
+
+vocabulary-gate:
+  stage: $[[ inputs.stage ]]
+  image: $[[ inputs.validator-image ]]
+  variables:
+    VOCABULARY_VERSION: $[[ inputs.vocabulary-version ]]
+    VOCAB_MODE: $[[ inputs.mode ]]
+    VOCAB_SPECS: $[[ inputs.specs-path ]]
+  script:
+    - vocab lint . --mode "$VOCAB_MODE"
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes:
+        - "$[[ inputs.specs-path ]]/**/*"
+        - ".vocab-baseline.yaml"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# Prototype diff detects some changes; it does not validate required additions,
+# deprecation entries, or sunset windows. Do not treat it as a compatibility gate.
+vocabulary-breaking-changes:
+  stage: $[[ inputs.stage ]]
+  image: $[[ inputs.validator-image ]]
+  script:
+    - git fetch origin "$CI_DEFAULT_BRANCH"
+    - vocab diff --base "origin/$CI_DEFAULT_BRANCH" --specs "$[[ inputs.specs-path ]]"
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes:
+        - "$[[ inputs.specs-path ]]/**/*"
+  allow_failure: false

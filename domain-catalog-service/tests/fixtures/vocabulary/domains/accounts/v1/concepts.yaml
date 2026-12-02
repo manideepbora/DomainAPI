@@ -1,0 +1,26 @@
+# Accounts domain — canonical concept definitions.
+# Steward: @brokerage-platform-team
+
+- concept: account_id
+  domain: accounts
+  tech_owner: brokerage-platform-team@tradestation.com
+  status: active
+  since: "2026-Q3"
+  description: |
+    The canonical unique identifier for a brokerage account. Referenced by
+    Orders, Positions and P&L — this is the primary cross-domain join key,
+    which is exactly why it must have one name everywhere.
+  type: string
+  format: uuid
+  examples: ["3f2504e0-4f89-11d3-9a0c-0305e82c3301"]
+
+- concept: account_type
+  domain: accounts
+  tech_owner: brokerage-platform-team@tradestation.com
+  status: active
+  since: "2026-Q3"
+  description: |
+    The regulatory and functional classification of the account, which
+    determines margin treatment and permitted instruments.
+  type: enum
+  enum_ref: accounts/v1/enums.yaml#account_type_values

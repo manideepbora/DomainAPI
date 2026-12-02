@@ -1,0 +1,98 @@
+# Orders domain — canonical enum values and their legacy aliases.
+#
+# The deprecated_aliases table is load-bearing: `vocab adapter` generates the
+# OXS adapter config directly from it, so legacy translation is a DERIVED
+# artifact rather than hand-written code. Adding a new legacy mapping is a
+# one-line PR here, not a code change in six services.
+
+order_status_values:
+  field: order_status
+  values:
+  - canonical: open
+    description: Order accepted and working in the market.
+    deprecated_aliases:
+    - source: OXC
+      field: ord_status
+      value: 0
+      type: integer
+      sunset: "2027-Q1"
+    - source: CRM
+      field: OrderStatus
+      value: "Active"
+      type: string
+      sunset: "2027-Q1"
+    - source: WebAPI
+      field: status
+      value: "WORKING"
+      type: string
+      sunset: never
+      reason: "Stable external API surface; consumer migration impractical"
+
+  - canonical: filled
+    description: Order fully executed.
+    deprecated_aliases:
+    - source: OXC
+      field: ord_status
+      value: 1
+      type: integer
+      sunset: "2027-Q1"
+    - source: CRM
+      field: OrderStatus
+      value: "Complete"
+      type: string
+      sunset: "2027-Q1"
+    - source: WebAPI
+      field: status
+      value: "FILLED"
+      type: string
+      sunset: never
+      reason: "Stable external API surface; consumer migration impractical"
+
+  - canonical: canceled
+    description: Order canceled before completion.
+    deprecated_aliases:
+    - source: OXC
+      field: ord_status
+      value: 2
+      type: integer
+      sunset: "2027-Q1"
+    - source: CRM
+      field: OrderStatus
+      value: "Rejected"
+      type: string
+      sunset: "2027-Q1"
+    - source: WebAPI
+      field: status
+      value: "CANCEL_SENT"
+      type: string
+      sunset: never
+      reason: "Stable external API surface; consumer migration impractical"
+
+  - canonical: pending
+    description: Order received but not yet working in the market.
+    deprecated_aliases:
+    - source: OXC
+      field: ord_status
+      value: 3
+      type: integer
+      sunset: "2027-Q1"
+
+order_side_values:
+  field: order_side
+  values:
+  - canonical: buy
+    description: Increases a long position or closes a short.
+    deprecated_aliases:
+    - source: OXC
+      field: side
+      value: 1
+      type: integer
+      sunset: "2027-Q1"
+  - canonical: sell
+    description: Decreases a long position or opens a short.
+    deprecated_aliases:
+    - source: OXC
+      field: side
+      value: 2
+      type: integer
+      sunset: "2027-Q1"

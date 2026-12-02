@@ -1,0 +1,67 @@
+# Orders domain — canonical concept definitions.
+# Steward: @brokerage-platform-team
+#
+# Every field in every Orders spec references one of these by id
+# (e.g. x-concept: orders/v1/order_status). The gate enforces that the
+# field's NAME, TYPE and ENUM SET match what is declared here.
+
+- concept: order_id
+  domain: orders
+  tech_owner: brokerage-platform-team@tradestation.com
+  status: active
+  since: "2026-Q3"
+  description: |
+    The canonical unique identifier for an order across all systems.
+    Generated at order creation by OXS. Stable for the life of the order,
+    including across amendments and partial fills.
+  type: string
+  format: uuid
+  examples: ["550e8400-e29b-41d4-a716-446655440000"]
+
+- concept: order_status
+  domain: orders
+  tech_owner: brokerage-platform-team@tradestation.com
+  business_owner: orders-product-owners
+  status: active
+  since: "2026-Q3"
+  description: |-
+    The current state of an order in its lifecycle. Reflects state
+    transitions from creation through to a terminal state.
+  type: enum
+  enum_ref: orders/v1/enums.yaml#order_status_values
+
+- concept: trade_quantity
+  domain: orders
+  tech_owner: brokerage-platform-team@tradestation.com
+  status: active
+  since: "2026-Q3"
+  description: |
+    Number of shares, contracts, or units in the order. The unit of
+    measurement varies by instrument type and is determined by the
+    instrument's contract specification.
+  type: number
+  format: decimal
+  minimum: 0
+  exclusive_minimum: true
+  examples: ["100", "2.5"]
+
+- concept: instrument_symbol
+  domain: orders
+  tech_owner: brokerage-platform-team@tradestation.com
+  status: active
+  since: "2026-Q3"
+  description: |
+    The tradeable instrument identifier as presented to customers.
+    Equities use the plain root; futures include the contract month.
+  type: string
+  examples: ["MSFT", "@ESH26"]
+
+- concept: order_side
+  domain: orders
+  tech_owner: brokerage-platform-team@tradestation.com
+  status: active
+  since: "2026-Q3"
+  description: |
+    The direction of the order from the account holder's perspective.
+  type: enum
+  enum_ref: orders/v1/enums.yaml#order_side_values

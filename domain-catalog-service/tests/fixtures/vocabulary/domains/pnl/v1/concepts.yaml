@@ -1,0 +1,50 @@
+# P&L domain — canonical concept definitions.
+# Stewards: @brokerage-platform-team @risk-team
+#
+# Seeded from the real drift catalogued on the "OXS fields MVP for event
+# streaming" Confluence page (DTSS), where the single business concept
+# "Day Closed PL" already carries TWO different field names.
+#
+# Naming follows the discipline set out in Juan's Confluence 002:
+#   "it's Profit Loss and that's the language we are all going to use
+#    including technical teams, if you need another term you create
+#    another definition."
+# Hence: profit_loss, realized_profit_loss, unrealized_profit_loss --
+# three DEFINITIONS, not three names for one thing.
+
+- concept: profit_loss
+  domain: pnl
+  tech_owner: risk-team@tradestation.com
+  status: active
+  since: "2026-Q3"
+  description: |
+    Total profit or loss on an account for the current trading day,
+    realized and unrealized combined. Expressed in the account's
+    settlement currency.
+  type: number
+  format: decimal
+  examples: ["1250.75", "-430.20"]
+
+- concept: realized_profit_loss
+  domain: pnl
+  tech_owner: risk-team@tradestation.com
+  status: active
+  since: "2026-Q3"
+  description: |
+    Profit or loss on positions CLOSED during the current trading day.
+    A distinct business concept from profit_loss, not a synonym for it.
+  type: number
+  format: decimal
+  examples: ["310.00"]
+
+- concept: unrealized_profit_loss
+  domain: pnl
+  tech_owner: risk-team@tradestation.com
+  status: active
+  since: "2026-Q3"
+  description: |
+    Mark-to-market profit or loss on positions still OPEN at the time of
+    calculation. A distinct business concept from profit_loss.
+  type: number
+  format: decimal
+  examples: ["940.75"]

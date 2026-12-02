@@ -1,0 +1,10 @@
+# Domain stewardship, encoded in Git.
+# Branch protection requires CODEOWNER approval, so a steward cannot be
+# bypassed on a PR that touches their domain. This is what survives reorgs.
+
+/domains/orders/       @brokerage-platform-team
+/domains/accounts/     @brokerage-platform-team
+/domains/pnl/          @brokerage-platform-team @risk-team
+/shared/               @architecture
+/rulesets/             @architecture
+/VERSION               @architecture

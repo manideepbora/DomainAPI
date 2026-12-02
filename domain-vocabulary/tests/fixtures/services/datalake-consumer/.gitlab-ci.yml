@@ -1,0 +1,17 @@
+# Data Lake consumer — mid-migration.
+#
+# Pinned to an OLDER vocabulary (2026.Q2.4) and running in ratchet mode:
+# pre-existing drift is grandfathered by .vocab-baseline.yaml, but anything
+# new must be canonical. This is where most teams live for months.
+#
+# Note the pin: a change landing in the vocabulary repo today cannot break
+# this pipeline. They upgrade when they choose to.
+
+include:
+  - component: gitlab.tradestation.io/platform/vocabulary-gate/validate@1.0.0
+    inputs:
+      vocabulary-version: "2026.Q2.4"
+      specs-path: "specs/"
+      mode: ratchet
+
+stages: [validate, build]

@@ -1,0 +1,14 @@
+# CRM Customer Sync — DELIBERATELY DRIFTED, mode: strict.
+#
+# This team never edited their pipeline beyond the four-line include below.
+# The gate still catches their drift, because the rules live in the shared
+# component, not in this repo. That is the point of the demo.
+
+include:
+  - component: gitlab.tradestation.io/platform/vocabulary-gate/validate@1.0.0
+    inputs:
+      vocabulary-version: "2026.Q3.1"
+      specs-path: "specs/"
+      mode: strict
+
+stages: [validate, build, deploy]
