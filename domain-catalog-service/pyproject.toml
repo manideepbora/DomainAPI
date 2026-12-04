@@ -1,0 +1,5 @@
+[tool.pytest.ini_options]
+# Make `domain_catalog_service` importable when running plain `pytest`
+# from this folder, without installing the pilot as a package.
+pythonpath = ["."]
+testpaths = ["tests"]

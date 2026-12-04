@@ -1,0 +1,11 @@
+# Reference service — fully canonical, mode: strict.
+# This is the repo you point an adopting team at.
+
+include:
+  - component: gitlab.example.com/platform/vocabulary-gate/validate@1.0.0
+    inputs:
+      vocabulary-version: "2026.Q3.1"
+      specs-path: "specs/"
+      mode: strict
+
+stages: [validate, build, deploy]

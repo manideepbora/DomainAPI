@@ -1,0 +1,68 @@
+asyncapi: 2.6.0
+info:
+  title: CRM Order Status Events
+  version: 1.0.0
+  x-domain: orders
+  x-owner: crm-team@example.com
+  x-vocabulary-version: "2026.Q3.1"
+
+servers:
+  production:
+    url: kafka.example.com:9092
+    protocol: kafka-secure
+
+channels:
+  crm.order-status-changed:
+    publish:
+      message:
+        $ref: '#/components/messages/OrderStatusChanged'
+
+components:
+  messages:
+    OrderStatusChanged:
+      contentType: application/json
+      payload:
+        $ref: '#/components/schemas/OrderStatusChangedPayload'
+
+  schemas:
+    OrderStatusChangedPayload:
+      type: object
+      required: [event_id, order_id, ord_status]
+      properties:
+        event_id:
+          type: string
+          format: uuid
+          x-concept: shared/v1/event_id
+        event_timestamp:
+          type: string
+          format: date-time
+          x-concept: shared/v1/event_timestamp
+        order_id:
+          type: string
+          format: uuid
+          x-concept: orders/v1/order_id
+
+        # DRIFT 1 — legacy LegacyOMS field name, still referencing the right concept.
+        ord_status:
+          type: string
+          enum: [open, filled, canceled]
+          x-concept: orders/v1/order_status
+
+        # DRIFT 2 — CRM's own enum values leaking onto a canonical concept.
+        OrderStatus:
+          type: string
+          enum: ["Active", "Complete", "Rejected"]
+          x-concept: orders/v1/order_status
+
+        # DRIFT 3 — references a concept that was deprecated and renamed.
+        order_state:
+          type: string
+          x-concept: orders/v1/order_state
+
+        # DRIFT 4 — no concept reference at all.
+        customerTier:
+          type: string
+
+        # DRIFT 5 — no concept reference; registry can suggest one.
+        acct_type:
+          type: string

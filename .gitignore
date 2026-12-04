@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+*.sqlite3
+domain-vocabulary/artifacts/
+domain-vocabulary/dist/
+.DS_Store
+domain-catalog-service/var/

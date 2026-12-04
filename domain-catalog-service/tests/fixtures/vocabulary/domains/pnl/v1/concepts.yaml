@@ -1,0 +1,48 @@
+# P&L domain — canonical concept definitions.
+# Stewards: @brokerage-platform-team @risk-team
+#
+# Illustrative drift: a single business concept, daily profit and loss,
+# already appears under TWO different field names in existing contracts.
+#
+# Naming rule: one business concept gets one canonical name, used by business
+# and technical teams alike. If you need a different meaning, you create
+# another definition rather than another name.
+# Hence: profit_loss, realized_profit_loss, unrealized_profit_loss --
+# three DEFINITIONS, not three names for one thing.
+
+- concept: profit_loss
+  domain: pnl
+  tech_owner: risk-team@example.com
+  status: active
+  since: "2026-Q3"
+  description: |
+    Total profit or loss on an account for the current trading day,
+    realized and unrealized combined. Expressed in the account's
+    settlement currency.
+  type: number
+  format: decimal
+  examples: ["1250.75", "-430.20"]
+
+- concept: realized_profit_loss
+  domain: pnl
+  tech_owner: risk-team@example.com
+  status: active
+  since: "2026-Q3"
+  description: |
+    Profit or loss on positions CLOSED during the current trading day.
+    A distinct business concept from profit_loss, not a synonym for it.
+  type: number
+  format: decimal
+  examples: ["310.00"]
+
+- concept: unrealized_profit_loss
+  domain: pnl
+  tech_owner: risk-team@example.com
+  status: active
+  since: "2026-Q3"
+  description: |
+    Mark-to-market profit or loss on positions still OPEN at the time of
+    calculation. A distinct business concept from profit_loss.
+  type: number
+  format: decimal
+  examples: ["940.75"]

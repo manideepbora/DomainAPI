@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "domain-vocabulary-tooling"
+version = "0.1.0"
+description = "Compiler and validator for approved domain vocabulary"
+requires-python = ">=3.11"
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+vocab = "vocab.__main__:main"
+
+[tool.setuptools]
+packages = ["vocab"]

@@ -1,0 +1,22 @@
+# P&L carries no enums today, but the aliases for its scalar concepts still
+# drive the adapter generator, so they are declared here.
+
+profit_loss_aliases:
+  field: profit_loss
+  scalar: true
+  values:
+    - canonical: profit_loss
+      description: Total day P&L, realized plus unrealized.
+      deprecated_aliases:
+        - source: PartnerAPI
+          field: day_pl
+          value: "*"
+          type: number
+          sunset: "2027-Q2"
+          reason: "Legacy name for daily closed profit and loss"
+        - source: PartnerAPI
+          field: day_gain_loss
+          value: "*"
+          type: number
+          sunset: "2027-Q2"
+          reason: "Second name for the same business concept -- the drift this registry exists to stop"

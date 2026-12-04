@@ -1,0 +1,14 @@
+domain: accounts
+name: Accounts
+parent_domain: brokerage
+business_owner: brokerage-product-owners
+purpose: Define brokerage account identity and classification used across services.
+owns:
+  - Brokerage account identity
+  - Account type classification
+  - Account identifiers used by other brokerage domains
+does_not_own:
+  - Customer identity and authentication
+  - Order lifecycle and execution
+  - Account eligibility and suitability decisions
+interactions: []

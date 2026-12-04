@@ -1,0 +1,21 @@
+// Brokerage Orders — gRPC contract.
+// x-domain: orders
+// x-owner: brokerage-platform-team@example.com
+//
+// Mirrors the Proto contract pattern already in use by Brokerage Services.
+// The vocabulary reference travels as a custom field option, so the same gate
+// validates Proto, OpenAPI and AsyncAPI against one registry.
+
+syntax = "proto3";
+
+package brokerage.orders.v1;
+
+import "example/vocabulary/v1/concept.proto";
+
+message Order {
+  string order_id = 1 [(ts.vocabulary.concept) = "orders/v1/order_id"];
+  string account_id = 2 [(ts.vocabulary.concept) = "accounts/v1/account_id"];
+  string order_status = 3 [(ts.vocabulary.concept) = "orders/v1/order_status"];
+  double trade_quantity = 4 [(ts.vocabulary.concept) = "orders/v1/trade_quantity"];
+  string instrument_symbol = 5 [(ts.vocabulary.concept) = "orders/v1/instrument_symbol"];
+}

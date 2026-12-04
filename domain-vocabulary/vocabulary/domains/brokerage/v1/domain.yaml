@@ -1,0 +1,11 @@
+domain: brokerage
+name: Brokerage
+business_owner: brokerage-product-owners
+purpose: Brokerage products and services for investment accounts.
+owns:
+  - Brokerage product capabilities
+  - Customer-facing trading workflows
+does_not_own:
+  - Customer identity and authentication
+  - Enterprise reference data
+interactions: []
